@@ -1,0 +1,47 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: attacktrace-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - PROJECT_NAME=AttackTrace
+      - PROJECT_VERSION=1.0.0
+      - SECRET_KEY=attacktrace-super-secret-key-change-in-production-2026!
+      - ACCESS_TOKEN_EXPIRE_MINUTES=480
+      - DATABASE_URL=sqlite:///./attacktrace.db
+      - SIMULATION_MODE=true
+      - CORS_ORIGINS=http://localhost,http://localhost:80,http://localhost:5173
+      - JIRA_BASE_URL=${JIRA_BASE_URL:-}
+      - JIRA_USER_EMAIL=${JIRA_USER_EMAIL:-}
+      - JIRA_API_TOKEN=${JIRA_API_TOKEN:-}
+      - JIRA_PROJECT_KEY=${JIRA_PROJECT_KEY:-}
+      - JIRA_WEBHOOK_SECRET=${JIRA_WEBHOOK_SECRET:-}
+      - JIRA_ENABLE_BACKGROUND_SYNC=${JIRA_ENABLE_BACKGROUND_SYNC:-false}
+      - OTX_ENABLED=${OTX_ENABLED:-true}
+      - OTX_API_KEY=${OTX_API_KEY:-}
+      - OTX_BASE_URL=${OTX_BASE_URL:-https://otx.alienvault.com}
+      - ABUSEIPDB_ENABLED=${ABUSEIPDB_ENABLED:-false}
+      - ABUSEIPDB_API_KEY=${ABUSEIPDB_API_KEY:-}
+      - URLHAUS_ENABLED=${URLHAUS_ENABLED:-false}
+      - URLHAUS_AUTH_KEY=${URLHAUS_AUTH_KEY:-}
+      - CISA_KEV_ENABLED=${CISA_KEV_ENABLED:-true}
+    volumes:
+      - backend-data:/app
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: attacktrace-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  backend-data:

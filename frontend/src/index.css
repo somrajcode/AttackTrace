@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root, html.dark {
+  --color-soc-bg: #0b0f19;
+  --color-soc-card: #111827;
+  --color-soc-border: #1f2937;
+  --color-soc-hover: #1e293b;
+  --color-soc-muted: #94a3b8;
+  color-scheme: dark;
+}
+
+html.light {
+  --color-soc-bg: #f8fafc;
+  --color-soc-card: #ffffff;
+  --color-soc-border: #e2e8f0;
+  --color-soc-hover: #f1f5f9;
+  --color-soc-muted: #64748b;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-soc-bg);
+  color: #f1f5f9;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* =========================================================================
+   LIGHT THEME INSTANT HIGH-CONTRAST INVERSION OVERRIDES
+   ========================================================================= */
+html.light body,
+body.light {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+html.light .bg-soc-bg,
+body.light .bg-soc-bg {
+  background-color: #f8fafc !important;
+}
+
+html.light .bg-soc-card,
+body.light .bg-soc-card {
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.05) !important;
+}
+
+html.light .border-soc-border,
+body.light .border-soc-border {
+  border-color: #e2e8f0 !important;
+}
+
+html.light .hover\:bg-soc-hover:hover,
+body.light .hover\:bg-soc-hover:hover {
+  background-color: #f1f5f9 !important;
+}
+
+html.light .text-white,
+html.light .text-slate-100,
+html.light .text-slate-200,
+body.light .text-white,
+body.light .text-slate-100,
+body.light .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html.light .text-slate-300,
+html.light .text-slate-400,
+body.light .text-slate-300,
+body.light .text-slate-400 {
+  color: #334155 !important;
+}
+
+html.light .text-slate-500,
+body.light .text-slate-500 {
+  color: #64748b !important;
+}
+
+html.light .text-slate-600,
+body.light .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+html.light input,
+html.light select,
+html.light textarea,
+body.light input,
+body.light select,
+body.light textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html.light table thead,
+body.light table thead {
+  background-color: #f1f5f9 !important;
+  color: #475569 !important;
+  border-bottom-color: #cbd5e1 !important;
+}
+
+html.light pre,
+body.light pre {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Custom Scrollbar for high-density SOC data tables and logs */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-soc-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-soc-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-soc-muted);
+}
