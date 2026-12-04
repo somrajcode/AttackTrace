@@ -1,8 +1,3 @@
-<!-- =========================================================================
-     DEPLOYMENT & PROFILE PLACEHOLDERS (Quick-Edit Once Deployed)
-     Update LIVE_DEMO_URL, SCREENSHOT_URL, and LINKEDIN/EMAIL below anytime.
-     ========================================================================= -->
-
 <p align="center">
   <img src="frontend/public/favicon.svg" width="88" height="88" alt="AttackTrace Logo" />
 </p>
@@ -10,7 +5,7 @@
 <h1 align="center">AttackTrace</h1>
 
 <p align="center">
-  <strong>Seeing the Story Behind the Alerts: An End-to-End SOC Investigation, Live Host Telemetry, AlienVault OTX Threat Intelligence &amp; Jira Cloud Response Platform</strong>
+  <strong>From Raw Telemetry to Decisive Response: End-to-End SOC Investigation, Live Host Monitoring, AlienVault OTX Threat Intelligence &amp; Jira Cloud Automation</strong>
 </p>
 
 <p align="center">
@@ -19,55 +14,55 @@
   <img src="https://img.shields.io/badge/Threat%20Intel-AlienVault%20OTX%20v1-6F42C1?style=for-the-badge" alt="AlienVault OTX" />
   <img src="https://img.shields.io/badge/Ticketing-Jira%20Cloud%20REST%20v3-0052CC?style=for-the-badge" alt="Jira Cloud" />
   <img src="https://img.shields.io/badge/MITRE%20ATT%26CK-12%20Enterprise%20Tactics-8A2BE2?style=for-the-badge" alt="MITRE ATT&CK" />
-  <img src="https://img.shields.io/badge/Automated%20Tests-58%2F58%20Passing-10B981?style=for-the-badge" alt="58/58 Passing" />
+  <img src="https://img.shields.io/badge/Tests-58%2F58%20Passing-10B981?style=for-the-badge" alt="58/58 Passing" />
 </p>
 
-> [!NOTE]
-> <!-- EDIT AFTER DEPLOYMENT: Replace the line below with your live hosted URL once deployed -->
-> **Live Deployment Status:** `Pending Cloud Deployment` — **[Live App Demo URL Coming Soon]** *(Runs locally via Docker Compose or Uvicorn + Vite today; ready for one-line URL updates below after hosting.)*
+<p align="center">
+  <strong>Live Demo:</strong> Pending Deployment &bull;
+  <strong>API Docs:</strong> <code>http://127.0.0.1:8000/docs</code> &bull;
+  <strong>Web Workbench:</strong> <code>http://127.0.0.1:5173</code>
+</p>
 
 ---
 
-## Why AttackTrace Exists
+## Why I Built AttackTrace
 
-Most security tools are noisy mirrors: they flash isolated red warnings without ever answering the human question every tired SOC analyst asks at 2:00 AM — *"What actually happened here, how confident should I be, and what do I do next?"*
+Security operations teams rarely suffer from a lack of logs—they suffer from fragmented context. An authentication anomaly sits in one window, an indicator lookup lives in a separate browser tab, and incident notes end up buried across disconnected chat threads and ticket queues.
 
-**AttackTrace** was engineered to turn raw, fragmented noise into a coherent investigation narrative. Instead of dropping disconnected rows into another flat table, it listens to real host activity and ingested logs, enriches public indicators through **AlienVault OTX** and corroborating threat feeds, links related detections across shared users, hosts, and IPs, explains **what evidence is present and what telemetry is missing**, tracks real remediation tickets inside **Atlassian Jira Cloud**, and produces clean, executive-ready **PDF and Markdown incident reports**.
+**AttackTrace** brings the entire investigation lifecycle into a single workspace. It ingests live Windows host activity alongside uploaded logs, enriches public indicators through **AlienVault OTX**, connects related alerts by user, host, and IP pivots, surfaces **where telemetry is complete and where blindspots exist**, synchronizes real remediation tickets in **Atlassian Jira Cloud**, and produces executive-ready **PDF and Markdown reports** in one click.
 
 ---
 
-## End-to-End Investigation Workflow
-
-Every event inside AttackTrace travels through a transparent, auditable pipeline from raw observation to human decision:
+## Investigation Workflow
 
 ```mermaid
 flowchart LR
-    A["Telemetry Sources\n(Live Windows Logs & TCP Sockets\n+ JSON/CSV Ingestion & Replay)"] --> B["Normalization & Storage\n(UTC Timestamps,\nImmutable Raw JSON,\nEntity Extraction)"]
-    B --> C["Threat Intel Enrichment\n(AlienVault OTX API v1,\nAbuseIPDB, URLhaus, CISA KEV\n• Private IPs Excluded)"]
-    C --> D["Deterministic Rules\n(8 Sliding-Window Rules\nMapped to MITRE ATT&CK)"]
-    D --> E["Entity-Pivot Correlation\n(User / Host / IP Clustering,\nRisk Score 1–100,\nTelemetry Gap Notices)"]
-    E --> F["Analyst Workbench\n(Decision Assistant,\nOTX Relevance Review,\nLive Streaming Views)"]
-    F --> G["Jira Cloud & Response\n(Two-Way Kanban & SLA,\nContainment & Rollback,\nPDF & Markdown Reports)"]
+    A["Telemetry Collection\nLive Windows Logs & TCP Sockets\n+ JSON / CSV & Replay Ingestion"] --> B["Normalization Engine\nUTC Timestamps & Entity Mapping\nImmutable Raw JSON Preserved"]
+    B --> C["Threat Intelligence\nAlienVault OTX API v1 Pulses & IOCs\nAbuseIPDB • URLhaus • CISA KEV"]
+    C --> D["Detection Engine\n8 Deterministic Rules\nMITRE ATT&CK Mapped"]
+    D --> E["Pivot Correlation\nUser / Host / IP Clustering\nRisk Scoring & Gap Analysis"]
+    E --> F["SOC Investigation UI\nDecision Assistant • OTX Relevance\nAuto-Refreshing Workbench"]
+    F --> G["Jira Cloud & Response\nTwo-Way Kanban & SLA Sync\nContainment • PDF / MD Reports"]
 ```
 
-### How an Incident Unfolds in Practice
+### Inside the Pipeline
 
-1. **Collect & Normalize Without Destroying Evidence:** AttackTrace captures live telemetry directly from a Windows workstation (`Get-WinEvent` across `System`, `Application`, and `Microsoft-Windows-PowerShell/Operational`, paired with active `Get-NetTCPConnection` process-to-socket mappings) alongside uploaded JSON/CSV logs. Live host traffic (`LIVE WINDOWS HOST`) stays visibly separated from replay exercises (`LAB SIMULATED`), and raw payloads remain immutable.
-2. **Enrich Public Indicators Responsibly:** Public IPs, domains, URLs, file hashes, and CVEs are checked against **AlienVault OTX API v1** (subscribed threat pulses + indicator intelligence), **AbuseIPDB**, **URLhaus**, and **CISA KEV**. RFC1918, loopback, link-local, and reserved addresses are filtered out before any external request leaves the server. Passive feed hits add context without fabricating standalone compromises.
-3. **Detect Deterministically & Correlate by Pivot:** Eight rule engines evaluate brute-force bursts, external interactive logons, hidden PowerShell cradles, Office child-process anomalies, LSASS credential access, privilege escalation, suspicious outbound ports, and data staging—clustering related alerts into scored incidents and surfacing chronological **telemetry blindspots** (for instance, unmonitored temporal gaps).
-4. **Decide, Escalate & Document:** Analysts review plain-English assessments, mark OTX indicator matches as **Relevant** or **Not Relevant**, execute reversible containment simulations inside `ResponseEngine`, sync two-way cases with **Atlassian Jira Cloud**, and export clean **PDF (`ReportLab`)** or **Markdown** reports.
+1. **Non-Destructive Telemetry Collection:** AttackTrace gathers real-time events directly from Windows (`Get-WinEvent` across `System`, `Application`, and `Microsoft-Windows-PowerShell/Operational`, joined with active `Get-NetTCPConnection` process mappings) alongside JSON/CSV log uploads. Live workstation activity (`LIVE WINDOWS HOST`) stays clearly separated from replay exercises (`LAB SIMULATED`), while raw log payloads remain untouched.
+2. **Privacy-Aware Threat Enrichment:** Public IPv4/IPv6 addresses, domains, URLs, file hashes, and CVEs are enriched against **AlienVault OTX API v1** (subscribed pulses and indicator endpoints), **AbuseIPDB**, **URLhaus**, and **CISA KEV**. Private, loopback, link-local, and reserved addresses are stripped before any external API request is sent, and passive feed hits never fabricate alerts on their own.
+3. **Deterministic Detection & Attack Story Reconstruction:** Eight sliding-window rules detect brute-force bursts, external interactive logons, hidden PowerShell cradles, Office child-process anomalies, LSASS memory access, sensitive group additions, non-standard egress ports, and data staging—clustering alerts into risk-scored incidents and flagging chronological visibility gaps.
+4. **Human Decisions, Real Tickets & Clean Reporting:** Analysts review plain-English assessments, classify matched OTX indicators as **Relevant** or **Not Relevant**, run reversible containment actions through `ResponseEngine`, manage live two-way **Atlassian Jira Cloud** tickets, and download formatted **PDF** or **Markdown** case reports.
 
 ---
 
-## Engineering Highlights for Recruiters & Hiring Managers
+## Engineering Highlights
 
-| Pillar | What Was Engineered | Why It Matters in Production |
+| Focus Area | Implementation | Operational Value |
 | :--- | :--- | :--- |
-| **Real-World Integrations** | Live **AlienVault OTX API v1** (`X-OTX-API-KEY`, paginated/incremental pulse sync, detail lookups) + Live **Jira Cloud REST API v3** (HTTP Basic Auth, dynamic workflow transition discovery, SLA tracking, two-way sync). | Demonstrates clean HTTP client design (`httpx`), retry/rate-limit handling (`429`/`5xx`), and zero hardcoding of external workflow IDs. |
-| **Security-First Backend** | Server-side `.env` isolation (API keys never touch the browser), HTTPS SSRF validation on outbound URLs, Bcrypt + JWT auth, Role-Based Access Control (`Admin` & `SOC Analyst`), private IP leakage prevention. | Proves security hygiene by design—preventing credential exposure, SSRF pivots, and internal topology leaks. |
-| **Signal Integrity** | Strict separation between `LIVE WINDOWS HOST` telemetry and `LAB SIMULATED` scenarios; Threat Intel matches never fabricate alerts alone; raw payloads stay unmodified. | Mirrors senior MDR/SOC engineering judgment: high-fidelity evidence over vanity alert volume. |
-| **Full-Stack Craft** | **FastAPI + SQLAlchemy** backend paired with a responsive **React 19 + Tailwind CSS + Recharts** workbench featuring live auto-polling streams, Local + UTC top-bar clock, and light/dark themes. | Delivers both backend reliability and intuitive analyst ergonomics across 14 dedicated views. |
-| **Verified Reliability** | **58 / 58 automated Pytest tests** using `httpx.MockTransport` alongside live API verification and production Vite builds. | Confirms deterministic behavior across auth, detection, correlation, reporting, OTX, live collection, and Jira sync. |
+| **External API Craft** | Live **AlienVault OTX API v1** (`X-OTX-API-KEY`, paginated & incremental `modified_since` pulse sync) + Live **Jira Cloud REST API v3** (HTTP Basic Auth, dynamic workflow transition discovery, SLA tracking). | Eliminates brittle hardcoded workflow IDs while handling `429` rate limits, timeouts, and transient `5xx` outages gracefully. |
+| **Security Architecture** | Backend-only `.env` secret isolation, outbound HTTPS SSRF validation, Bcrypt + JWT auth, Role-Based Access Control (`Admin` & `SOC Analyst`), private IP exclusion before external lookups. | Prevents browser secret exposure, internal network reconnaissance, and SSRF risks by design. |
+| **Signal Fidelity** | Strict boundary between `LIVE WINDOWS HOST` telemetry and `LAB SIMULATED` scenarios; Threat Intel provides context without inflating severity or generating noise. | Reflects practical MDR/SOC triage standards: high-confidence evidence over alert volume. |
+| **Full-Stack Experience** | **FastAPI + SQLAlchemy** API paired with a **React 19 + Tailwind CSS + Recharts** workbench featuring live auto-polling, Local + UTC header clock, and light/dark themes. | Delivers responsive triage across 14 purpose-built views with zero manual refresh friction. |
+| **Test Coverage** | **58 / 58 automated Pytest tests** (`httpx.MockTransport` + full E2E pipeline tests) alongside live OTX/Jira verification and production Vite builds. | Guarantees consistent behavior across auth, normalization, enrichment, detection, correlation, reporting, and Jira sync. |
 
 ---
 
@@ -75,35 +70,35 @@ flowchart LR
 
 | Layer | Technologies |
 | :--- | :--- |
-| **Backend API & Engines** | Python 3.12, FastAPI, Uvicorn, SQLAlchemy ORM, Pydantic Settings, HTTPX |
-| **Security & Auth** | Passlib (`bcrypt`), PyJWT (`python-jose`), Strict RBAC (`admin`, `analyst_l1`), SSRF URL Guards |
-| **Reporting & Persistence** | ReportLab PDF Engine, Markdown Exporter, SQLite (PostgreSQL-compatible schema) |
-| **Frontend Workbench** | React 19, Vite 8, Tailwind CSS, React Router 7, Recharts 3, Axios, Lucide Icons |
-| **Testing & Containers** | Pytest (`58 / 58` passing), Docker, Docker Compose, Nginx Alpine |
+| **Backend** | Python 3.12, FastAPI, Uvicorn, SQLAlchemy, Pydantic Settings, HTTPX |
+| **Security** | Passlib (`bcrypt`), PyJWT (`python-jose`), Role-Based Access Control, SSRF URL Guards |
+| **Reporting & Data** | ReportLab PDF Engine, Markdown Generator, SQLite (PostgreSQL-compatible) |
+| **Frontend** | React 19, Vite 8, Tailwind CSS, React Router 7, Recharts 3, Axios, Lucide Icons |
+| **Quality & Containers** | Pytest (`58 / 58` passing), Docker, Docker Compose, Nginx Alpine |
 
 ---
 
-## Workbench Views at a Glance
+## Platform Modules
 
-- **SOC Overview Dashboard (`/`):** Real-time event/alert/incident KPIs, 24h/72h temporal trendlines, OTX & live host health status, and one-click detection runs.
-- **Live Telemetry Stream (`/events`):** Auto-refreshing (`10s`) event inspector with manual **Collect Live Telemetry** controls, JSON/CSV upload modal, and `EventDetailDrawer` with OTX pulse context & relevance controls.
-- **Alerts & Detection Rules (`/alerts`):** Deterministic rule evaluation, threshold tuning modal, and evidence inspection.
-- **Security Incidents & Attack Story (`/incidents`, `/incidents/:id`, `/timeline`):** Auto-polling (`10s`) incident queue, Analyst Decision Assistant (`What happened?` vs. `Missing evidence`), attack timeline reconstruction, and one-click Jira escalation.
-- **Threat Intelligence Workbench (`/threat-intel`):** Indicator lookup (`IPv4`, `IPv6`, `Domain`, `URL`, `Hash`, `CVE`), subscribed **OTX Threat Pulses** inspector (TLP, tags, external references), **Event Matches** relevance review, and **CISA KEV** search.
-- **Jira Cloud SOC Board (`/jira`):** Interactive 5-column Kanban board, SLA compliance & breach tracker, Created vs. Resolved chart, assignee workload, comments, and live status transitions.
-- **MITRE ATT&CK & KQL (`/mitre`, `/kql`):** 12-tactic Enterprise matrix paired with production-ready Microsoft Sentinel KQL hunting queries.
-- **Response Center, Replay Lab & Reports (`/response`, `/replay`, `/reports`, `/settings`):** Simulated containment with full rollback auditing, 5 multi-stage attack playbooks, downloadable PDF/Markdown reports, and integration health controls.
+- **SOC Overview (`/`):** Live event, alert, and incident KPIs, 24h/72h temporal charts, AlienVault OTX & host health cards, and one-click rule evaluation.
+- **Telemetry Stream (`/events`):** Auto-refreshing (`10s`) log stream, live Windows host collection trigger, JSON/CSV uploader, and indicator-enriched event drawer.
+- **Alerts & Rules (`/alerts`):** Deterministic rule triggers, threshold tuning modal, and evidence payload breakdown.
+- **Incidents & Timeline (`/incidents`, `/incidents/:id`, `/timeline`):** Auto-refreshing (`10s`) incident queue, Analyst Decision Assistant, attack stage reconstruction, telemetry gap callouts, and one-click Jira escalation.
+- **Threat Intelligence (`/threat-intel`):** Indicator lookup (`IPv4`, `IPv6`, `Domain`, `URL`, `Hash`, `CVE`), subscribed **OTX Threat Pulses** inspector (TLP badges, tags, references), **Event Matches** relevance triage, and **CISA KEV** catalog search.
+- **Jira Cloud Board (`/jira`):** Five-column interactive Kanban board, SLA compliance & breach tracker, Created vs. Resolved analytics, assignee workload, live transitions, and comments.
+- **MITRE ATT&CK & KQL (`/mitre`, `/kql`):** 12-tactic Enterprise matrix paired with production-ready Microsoft Sentinel KQL queries.
+- **Response, Replay & Reports (`/response`, `/replay`, `/reports`, `/settings`):** Reversible containment playbooks, 5 multi-stage attack simulations, downloadable PDF/Markdown reports, and integration health settings.
 
 ---
 
-## Quickstart (Local Development)
+## Local Quickstart
 
-### 1. Prerequisites
+### Prerequisites
 - Python **3.12+**
 - Node.js **20+** and `npm`
 
-### 2. Backend Setup & Environment (`backend/.env`)
-Create `backend/.env` with your environment settings *(credentials stay strictly on the server and are ignored by Git)*:
+### 1. Configure Backend Environment (`backend/.env`)
+Create `backend/.env` locally *(excluded from version control)*:
 
 ```env
 PROJECT_NAME="AttackTrace"
@@ -111,19 +106,19 @@ PROJECT_VERSION="1.0.0"
 ENVIRONMENT="development"
 DEBUG=True
 
-SECRET_KEY="<replace-with-random-secret-key>"
+SECRET_KEY="<random-secret-key>"
 ALGORITHM="HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES=480
 DATABASE_URL="sqlite:///./attacktrace.db"
 CORS_ORIGINS="http://localhost:5173,http://127.0.0.1:5173"
 
-# Live Windows Host Telemetry Collector
+# Live Windows Host Telemetry
 LIVE_TELEMETRY_ENABLED=true
 LIVE_TELEMETRY_INTERVAL_SECONDS=30
 
 # AlienVault OTX API v1
 OTX_ENABLED=true
-OTX_API_KEY=<your-alienvault-otx-api-key>
+OTX_API_KEY=<your-otx-api-key>
 OTX_BASE_URL=https://otx.alienvault.com
 
 # Atlassian Jira Cloud REST API v3
@@ -135,8 +130,10 @@ JIRA_ENABLE_BACKGROUND_SYNC=false
 JIRA_SYNC_INTERVAL_SECONDS=300
 ```
 
-Start the FastAPI backend:
+### 2. Run Backend & Frontend
+
 ```powershell
+# Terminal 1 — Backend
 cd backend
 python -m venv venv
 .\venv\Scripts\activate
@@ -144,16 +141,17 @@ pip install -r requirements.txt
 uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-### 3. Frontend Setup
 ```powershell
+# Terminal 2 — Frontend
 cd frontend
 npm install
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Open **`http://127.0.0.1:5173`** (Swagger API Docs: **`http://127.0.0.1:8000/docs`**).
+Open **`http://127.0.0.1:5173`** (`http://127.0.0.1:8000/docs` for Swagger API docs).
 
-### 4. Default Workbench Logins
+### 3. Default Credentials
+
 | Role | Display Name | Username | Password |
 | :--- | :--- | :--- | :--- |
 | **Administrator** | `Admin` | `admin` | `AdminTrace2026!` |
@@ -161,14 +159,14 @@ Open **`http://127.0.0.1:5173`** (Swagger API Docs: **`http://127.0.0.1:8000/doc
 
 ---
 
-## Docker & Automated Verification
+## Container Deployment & Verification
 
-Run the full containerized stack:
 ```bash
 docker compose up --build -d
 ```
 
-Run all **58 backend tests** and verify the frontend build:
+Run the backend test suite and production frontend build:
+
 ```powershell
 cd backend
 .\venv\Scripts\pytest -v
@@ -179,10 +177,9 @@ npm run build
 
 ---
 
-## Deployment & Portfolio Checklist *(Editable Post-Hosting)*
+## Deployment & Documentation Links
 
-<!-- EDIT AFTER DEPLOYMENT: Update these placeholders once AttackTrace is deployed -->
-- **Live Application URL:** `TBD (Pending Deployment)`
-- **API Documentation URL:** `TBD (Pending Deployment)`
-- **Architecture & Technical Docs:** [`API-GUIDE.md`](API-GUIDE.md) • [`ARCHITECTURE.md`](ARCHITECTURE.md) • [`DETECTION-RULES.md`](DETECTION-RULES.md) • [`MITRE-MAPPINGS.md`](MITRE-MAPPINGS.md) • [`LAB-SCENARIOS.md`](LAB-SCENARIOS.md) • [`SECURITY.md`](SECURITY.md)
-- **Maintainer:** [somrajcode](https://github.com/somrajcode)
+- **Live Web App:** `Pending Deployment`
+- **Live API Docs:** `Pending Deployment`
+- **Technical Guides:** [`API-GUIDE.md`](API-GUIDE.md) &bull; [`ARCHITECTURE.md`](ARCHITECTURE.md) &bull; [`DETECTION-RULES.md`](DETECTION-RULES.md) &bull; [`MITRE-MAPPINGS.md`](MITRE-MAPPINGS.md) &bull; [`LAB-SCENARIOS.md`](LAB-SCENARIOS.md) &bull; [`SECURITY.md`](SECURITY.md)
+- **Author:** [somrajcode](https://github.com/somrajcode)
